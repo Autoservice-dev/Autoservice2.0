@@ -1,79 +1,52 @@
-import { QrCode, ArrowRight } from 'lucide-react';
+import { QrCode, Scan } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useNavigate } from 'react-router-dom';
-import { Header } from '@/components/Header';
-import { mockTenant } from '@/data/mockData';
 
 const Home = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="container mx-auto px-4 py-12">
-        <div className="max-w-2xl mx-auto space-y-8 animate-slide-up">
-          {/* Logo */}
-          <div className="text-center">
-            <div className="inline-flex h-24 w-24 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent/80 shadow-lg mb-6">
-              <span className="text-accent-foreground font-bold text-4xl">M</span>
+    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex items-center justify-center p-4">
+      <div className="max-w-md w-full space-y-8 animate-fade-in">
+        {/* QR Scan Card */}
+        <Card className="border-2 border-primary/20 shadow-2xl backdrop-blur">
+          <CardContent className="p-12 text-center space-y-8">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent blur-3xl opacity-20 animate-pulse"></div>
+              <div className="relative inline-flex h-40 w-40 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-accent shadow-xl">
+                <QrCode className="h-24 w-24 text-white" strokeWidth={1.5} />
+              </div>
             </div>
-            <h1 className="text-4xl font-bold mb-2">{t('welcome')}</h1>
-            <p className="text-muted-foreground text-lg">{mockTenant.name}</p>
-          </div>
+            
+            <div className="space-y-3">
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                {t('scanQR')}
+              </h1>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                {t('scanDescription')}
+              </p>
+            </div>
 
-          {/* QR Scan Card */}
-          <Card className="border-2">
-            <CardContent className="p-8 text-center space-y-6">
-              <div className="inline-flex h-32 w-32 items-center justify-center rounded-2xl bg-secondary">
-                <QrCode className="h-16 w-16 text-foreground" />
-              </div>
-              
-              <div className="space-y-2">
-                <h2 className="text-2xl font-semibold">{t('scanQR')}</h2>
-                <p className="text-muted-foreground">
-                  {t('scanDescription')}
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Demo Mode */}
-          <Card className="border-accent/50 bg-gradient-to-br from-accent/5 to-transparent">
-            <CardContent className="p-6 text-center space-y-4">
-              <h3 className="text-xl font-semibold">{t('demoMode')}</h3>
+            <div className="pt-4">
               <Button 
                 size="lg"
                 onClick={() => navigate('/menu')}
-                className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground"
+                className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white shadow-lg hover:shadow-xl transition-all group"
               >
+                <Scan className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                 {t('enterDemo')}
-                <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </CardContent>
+        </Card>
 
-          {/* Features Grid */}
-          <div className="grid grid-cols-2 gap-4 pt-4">
-            {[
-              { icon: '📱', label: 'No App Required' },
-              { icon: '⚡', label: 'Fast Service' },
-              { icon: '🌍', label: 'Multi-language' },
-              { icon: '💳', label: 'Easy Payment' },
-            ].map((feature, i) => (
-              <Card key={i} className="text-center">
-                <CardContent className="p-4">
-                  <div className="text-3xl mb-2">{feature.icon}</div>
-                  <p className="text-sm font-medium">{feature.label}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </main>
+        <p className="text-center text-sm text-muted-foreground">
+          {t('noAppRequired')}
+        </p>
+      </div>
     </div>
   );
 };

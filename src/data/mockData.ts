@@ -6,7 +6,7 @@ export const mockTenant: Tenant = {
   name: 'Restaurant Demo',
   slug: 'restaurant-demo',
   logo: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=200&h=200&fit=crop',
-  primaryColor: '#e11d48',
+  primaryColor: '#8b5cf6',
   createdAt: new Date().toISOString(),
 };
 

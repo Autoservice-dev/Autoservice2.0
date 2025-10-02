@@ -83,6 +83,17 @@ const translations = {
     'loading': 'Cargando...',
     'error': 'Error',
     'success': 'Éxito',
+    'noAppRequired': 'No requiere instalar aplicación',
+    
+    // Search
+    'searchPlaceholder': 'Buscar platos...',
+    'viewAll': 'Ver Todos',
+    'result': 'resultado',
+    'results': 'resultados',
+    'for': 'para',
+    'noResults': 'No se encontraron resultados',
+    'tryDifferentSearch': 'Intenta con otra búsqueda o filtro',
+    'clearFilters': 'Limpiar Filtros',
   },
   en: {
     // Header
@@ -159,6 +170,17 @@ const translations = {
     'loading': 'Loading...',
     'error': 'Error',
     'success': 'Success',
+    'noAppRequired': 'No app installation required',
+    
+    // Search
+    'searchPlaceholder': 'Search for dishes...',
+    'viewAll': 'View All',
+    'result': 'result',
+    'results': 'results',
+    'for': 'for',
+    'noResults': 'No results found',
+    'tryDifferentSearch': 'Try a different search or filter',
+    'clearFilters': 'Clear Filters',
   },
 };
 
